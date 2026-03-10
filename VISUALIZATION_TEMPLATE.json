@@ -1,0 +1,115 @@
+{
+  "dashboard_name": "Airbnb NYC Dashboard",
+  "visualizations": [
+    {
+      "id": 1,
+      "type": "Bar Chart",
+      "title": "Average Price by Borough",
+      "fields": {
+        "x_axis": "neighbourhood_group",
+        "y_axis": "price",
+        "aggregation": "Average"
+      },
+      "formatting": {
+        "y_axis_format": "Currency",
+        "y_axis_display_units": "None",
+        "gridlines": false,
+        "data_labels": false
+      }
+    },
+    {
+      "id": 2,
+      "type": "Stacked Bar Chart",
+      "title": "Listings by Room Type",
+      "fields": {
+        "axis": "room_type",
+        "values": "id",
+        "aggregation": "Count"
+      },
+      "formatting": {
+        "data_labels": true,
+        "gridlines": false
+      }
+    },
+    {
+      "id": 3,
+      "type": "Scatter Chart",
+      "title": "Price vs Reviews by Room Type",
+      "fields": {
+        "x_axis": "price",
+        "y_axis": "number_of_reviews",
+        "legend": "room_type"
+      },
+      "formatting": {
+        "gridlines": false
+      }
+    },
+    {
+      "id": 4,
+      "type": "Matrix",
+      "title": "Average Availability by Borough and Room Type",
+      "fields": {
+        "rows": "neighbourhood_group",
+        "columns": "room_type",
+        "values": "availability_365",
+        "aggregation": "Average"
+      },
+      "formatting": {
+        "conditional_formatting": {
+          "type": "Background color",
+          "field": "availability_365",
+          "color_scale": "Green to Red"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "Bar Chart",
+      "title": "Review Distribution by Borough",
+      "fields": {
+        "axis": "number_of_reviews",
+        "values": "id",
+        "aggregation": "Count",
+        "legend": "neighbourhood_group"
+      },
+      "formatting": {
+        "gridlines": false
+      }
+    },
+    {
+      "id": 6,
+      "type": "Pie Chart",
+      "title": "Market Share by Room Type",
+      "fields": {
+        "legend": "room_type",
+        "values": "id",
+        "aggregation": "Count"
+      },
+      "formatting": {
+        "data_labels": true,
+        "label_type": "Detail labels"
+      }
+    }
+  ],
+  "layout": {
+    "top_row": [1, 2, 3],
+    "middle_row": [4],
+    "bottom_row": [5, 6]
+  },
+  "filters": [
+    {
+      "type": "Slicer",
+      "field": "neighbourhood_group",
+      "title": "Select Borough"
+    },
+    {
+      "type": "Slicer",
+      "field": "room_type",
+      "title": "Select Room Type"
+    }
+  ]
+}
+
+
+
+
